@@ -24,23 +24,35 @@ export const SAMPLES = Object.freeze([
     ]),
   }),
   Object.freeze({
-    title: "Client onboarding call",
+    title: "Account opening call",
     company: "Meridian Bank",
     colourOfItsLogo: "#5a2333",
-    appName: "Voice Relay",
+    appName: "Video Call",
     covered: "14:30 to 14:56 (UTC). 26m 02s observed. It ended on schedule.",
-    use: "Background activity for 26m 02s",
-    finding: Object.freeze({ level: "suspected", label: "Worth a closer look" }),
-    evidence: Object.freeze([
-      Object.freeze({ seen: "Used the microphone, and contacted a speech-to-text service", measure: "24m 31s" }),
-      Object.freeze({ seen: "Contacted listed speech-to-text services", services: Object.freeze(["Deepgram", "AssemblyAI"]) }),
-      Object.freeze({ seen: "Had no window of its own on screen that screen capture can see" }),
-      Object.freeze({ seen: "Not signed by any developer" }),
-    ]),
+    cameraAndMicrophone: Object.freeze({
+      finding: Object.freeze({ level: "suspected", label: "Worth a closer look", softwareDevices: "cameraAndMicrophone" }),
+      lines: Object.freeze([
+        Object.freeze({
+          of: "Cameras on this computer",
+          seen: "A software camera was on, made by OBS Project",
+          measure: "24m 31s",
+        }),
+        Object.freeze({
+          of: "Cameras on this computer",
+          seen: "The built-in camera and a software camera were on at the same time",
+          measure: "24m 31s",
+        }),
+        Object.freeze({
+          of: "Microphone of Video Call",
+          seen: "Took its sound from a software microphone, made by Existential Audio Inc.",
+          measure: "26m 02s",
+        }),
+      ]),
+    }),
     appsWithNothingFound: Object.freeze([
       Object.freeze({ name: "Video Call", use: "In passive use for 26m 02s" }),
+      Object.freeze({ name: "OBS", use: "Background activity for 26m 02s" }),
       Object.freeze({ name: "Browser", use: "In active use for 21m 44s" }),
-      Object.freeze({ name: "Mail", use: "Idle" }),
     ]),
   }),
 ]);

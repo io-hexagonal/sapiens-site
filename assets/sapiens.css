@@ -185,14 +185,30 @@ strong {
   padding-bottom: 0.5rem;
 }
 
+.masthead .lockup {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
 .masthead-home {
   display: block;
   border-radius: var(--r-control);
 }
 
+.masthead .by {
+  position: relative;
+  margin-left: -0.78rem;
+  top: 0.05rem;
+  color: var(--text);
+  font-size: 0.8125rem;
+  opacity: 0.55;
+  white-space: nowrap;
+}
+
 .wordmark {
   width: 7.25rem;
-  margin-left: -0.72rem;
+  margin-left: -0.52rem;
 }
 
 .masthead nav {
@@ -559,10 +575,25 @@ button.link {
   padding: 2.5rem 3rem 3.5rem max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
 }
 
+.hero-words .lockup {
+  display: flex;
+  align-items: center;
+  margin: 0 0 3.5rem;
+}
+
 .hero-words .wordmark {
   width: 8.6rem;
-  margin-bottom: 3.5rem;
-  margin-left: -0.85rem;
+  margin-left: -0.62rem;
+}
+
+.hero-words .by {
+  position: relative;
+  margin-left: -0.3875rem;
+  top: -0.06rem;
+  color: var(--text);
+  font-size: 1rem;
+  opacity: 0.55;
+  white-space: nowrap;
 }
 
 .hero-words h1 {
@@ -801,6 +832,45 @@ button.link {
 
 .pairs tbody tr:last-child td {
   border-bottom: 1px solid var(--hairline);
+}
+
+.pairs + p,
+.section > .plain-list + p {
+  margin-top: 1.5rem;
+}
+
+.section > h3 {
+  margin-top: 2.5rem;
+}
+
+.section > h3 + .plain-list {
+  margin-top: 1rem;
+}
+
+.chips th:first-child,
+.chips td:first-child {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.chips td:last-child {
+  color: var(--text);
+}
+
+.chips .pill.use {
+  color: var(--text);
+  border-color: var(--field-edge);
+}
+
+.chips .pill.look {
+  color: var(--orange);
+  border-color: rgba(173, 49, 0, 0.5);
+}
+
+.chips .pill.likely {
+  color: var(--ink-on-marble-button);
+  background: var(--ember);
+  border-color: var(--ember);
 }
 
 .numbered {
@@ -1577,6 +1647,18 @@ output.link-line {
   color: var(--on-glass);
 }
 
+.ledger .of,
+.ledger .note {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--on-glass-2);
+}
+
+.finding.camera-and-microphone .app-row {
+  grid-template-columns: 1fr auto auto;
+}
+
 .ledger .measure {
   font-size: 0.875rem;
   color: var(--on-glass-2);
@@ -1662,7 +1744,11 @@ output.link-line {
 .specimen-stage.is-a-deck .glass {
   grid-area: 1 / 1;
   transform-origin: left center;
-  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.35s ease, filter 0.35s ease;
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.35s ease, filter 0.35s ease, box-shadow 0.4s ease;
+}
+
+.specimen-stage.is-a-deck:hover .glass.is-on-top {
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 0 0 1px rgba(242, 112, 47, 0.16) inset, 0 0 28px rgba(242, 112, 47, 0.1) inset;
 }
 
 .specimen-stage.is-a-deck .glass.is-on-top {
@@ -1961,7 +2047,7 @@ output.link-line {
     padding: 1.75rem 1.5rem 2.5rem;
   }
 
-  .hero-words .wordmark {
+  .hero-words .lockup {
     margin-bottom: 2.25rem;
   }
 
@@ -1983,6 +2069,12 @@ output.link-line {
   .masthead .wordmark {
     width: 6rem;
     margin-left: -0.6rem;
+  }
+
+  .masthead .by {
+    margin-left: -0.79rem;
+    top: 0.04rem;
+    font-size: 0.6875rem;
   }
 
   .masthead nav {
@@ -2032,6 +2124,14 @@ output.link-line {
     grid-column: 2;
   }
 
+  .finding.camera-and-microphone .app-row {
+    grid-template-columns: 1fr;
+  }
+
+  .finding.camera-and-microphone .app-row .pill {
+    grid-column: 1;
+  }
+
   .ledger li {
     grid-template-columns: 1fr;
     gap: 0.15rem;
@@ -2054,6 +2154,43 @@ output.link-line {
   .lanes .track {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+}
+
+@media (max-width: 36rem) {
+  .chips thead {
+    display: none;
+  }
+
+  .chips,
+  .chips tbody,
+  .chips tr,
+  .chips td {
+    display: block;
+  }
+
+  .chips td,
+  .chips td:first-child {
+    width: auto;
+  }
+
+  .chips td:first-child {
+    padding-bottom: 0.4rem;
+  }
+
+  .chips td:last-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .chips tbody tr:last-child td:first-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 28rem) {
+  .masthead-row:has(nav) .by {
+    display: none;
   }
 }
 
