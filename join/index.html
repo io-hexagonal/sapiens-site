@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>You have been invited to a session. Sapiens</title>
+<meta name="description" content="Read who is asking you to run Sapiens, what it observes and what it never reads.">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/sapiens.css">
+<script type="module" src="../assets/join-page.js"></script>
+</head>
+<body>
+<div class="page marked">
+  <header class="masthead">
+    <div class="wrap reading masthead-row">
+      <a class="masthead-home" href="../"><img class="wordmark" src="../assets/wordmark.png" alt="Sapiens, front page" width="2172" height="724"></a>
+    </div>
+  </header>
+  <main class="wrap reading">
+    <noscript>
+      <h1>This page needs JavaScript</h1>
+      <p class="lede">Your invitation is held in the link itself and is read here, in your browser, so that it is never sent to a server. Switch JavaScript on and open the link again to read it.</p>
+    </noscript>
+
+    <article id="invitation" hidden>
+      <section class="glass invitation-window" aria-labelledby="invitation-heading">
+        <div class="glass-content">
+          <p class="asker with-logo"><img class="company-logo" id="company-logo" alt="" hidden><span><span data-slot="interviewer"></span> at <span data-slot="company"></span> is asking</span></p>
+          <h1 id="invitation-heading">You have been invited to a session</h1>
+          <p class="sub"><span data-slot="title"></span>. <span data-slot="when"></span>, in your local time.</p>
+          <div class="observation" id="observation">
+            <section aria-labelledby="observed-heading">
+              <h2 id="observed-heading">What Sapiens observes</h2>
+              <ul id="observed"></ul>
+            </section>
+            <section class="never" aria-labelledby="never-read-heading">
+              <h2 id="never-read-heading">What it never reads</h2>
+              <ul id="never-read"></ul>
+            </section>
+          </div>
+          <p class="statement"><strong><span data-slot="company"></span>'s policy for this interview:</strong> <span id="policy"></span> <span data-slot="how-the-report-travels"></span></p>
+          <div class="actions">
+            <a class="btn quiet" id="download" href="#get-the-app">Download Sapiens for Mac</a>
+            <a class="btn primary" id="open-in-app">Agree and open Sapiens</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="get-the-app">
+        <h2>How to get the app</h2>
+        <p>Sapiens runs on a Mac with macOS 15 or later. If you do not have one, tell <span data-slot="interviewer"></span> before the interview.</p>
+        <ol class="numbered">
+          <li><b>Download it</b><span>On the Mac you will use for the interview, <a id="download-in-steps">download Sapiens for Mac</a> from its latest release on GitHub, and move it to your Applications folder.</span></li>
+          <li><b>Open it once</b><span>The first time, macOS stops it, because Apple has not checked it yet. Choose Done. Then, within the hour, go to System Settings › Privacy &amp; Security, scroll to Security, choose Open Anyway and confirm with your password.</span></li>
+          <li><b>Come back here and choose "Agree and open Sapiens"</b><span>If nothing happens, Sapiens is not on this Mac yet.</span></li>
+        </ol>
+      </section>
+    </article>
+
+    <article id="refusal" hidden>
+      <h1>This invitation could not be read</h1>
+      <p class="lede" data-slot="what-is-wrong"></p>
+      <p class="statement" data-slot="what-to-do"></p>
+      <p class="note">Nothing was opened or read on your computer, and this page sent nothing to anyone.</p>
+    </article>
+  </main>
+  <footer class="wrap reading footer">
+    <p>Sapiens is free and open source under the AGPL-3.0 licence.</p>
+    <p><a href="../details/">What Sapiens sees, in full</a></p>
+  </footer>
+</div>
+</body>
+</html>

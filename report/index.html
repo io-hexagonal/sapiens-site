@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Read a report. Sapiens</title>
+<meta name="description" content="Open a sealed Sapiens report in your browser, with the reading key your browser keeps. It is read here and never uploaded.">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/sapiens.css">
+<script type="module" src="../assets/report-page.js"></script>
+</head>
+<body>
+<div class="page marked">
+  <header class="masthead">
+    <div class="wrap reading masthead-row">
+      <a class="masthead-home" href="../"><img class="wordmark" src="../assets/wordmark.png" alt="Sapiens, front page" width="2172" height="724"></a>
+      <nav aria-label="Pages">
+        <a href="../invite/">Invite a candidate</a>
+        <a href="./" aria-current="page">Read a report</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap reading">
+    <section id="chooser">
+      <h1>Read a report</h1>
+      <p class="lede">Open the report the candidate sent you: the file attached to their email, whose name ends in .sapiens. It is opened here, in your browser, with the reading key this browser keeps, and never uploaded.</p>
+      <noscript>
+        <p class="statement">This page reads the report in your browser, so it needs JavaScript to be switched on. Nothing is uploaded either way.</p>
+      </noscript>
+      <div class="key-given" id="key-given" role="status" hidden>
+        <p class="statement" data-slot="key-given"></p>
+        <div class="actions" id="keep-in-place" hidden>
+          <button class="btn light-quiet" id="keep-in-place-of-the-one-kept" type="button">Keep the one I just gave instead</button>
+        </div>
+      </div>
+      <div id="refusal" role="alert" hidden>
+        <p class="statement"><strong data-slot="what-is-wrong"></strong> <span data-slot="what-to-do"></span></p>
+        <p class="note" id="refusal-problems-note" hidden>What did not follow the format. You do not need to understand these lines; pass them on if anyone asks.</p>
+        <ul class="plain-list quiet note" id="refusal-problems" hidden></ul>
+        <form class="field reading-key-request" id="reading-key-form" hidden>
+          <label for="reading-key">Your reading key</label>
+          <p class="hint" id="reading-key-hint">The report is waiting here and opens as soon as the key is given. Choose the file you saved when you made the invitation, or paste the key. It is kept by this browser for next time and sent nowhere.</p>
+          <input id="reading-key" name="reading-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="reading-key-hint reading-key-problem" required>
+          <p class="refusal" id="reading-key-problem" role="alert" hidden></p>
+          <div class="actions">
+            <button class="btn light" type="submit">Open the report</button>
+            <label class="btn light-quiet">Choose the saved file<input class="visually-hidden" id="reading-key-file" type="file" accept=".txt,text/plain"></label>
+          </div>
+          <p class="note" data-slot="what-if-nothing-helps"></p>
+        </form>
+      </div>
+      <label class="drop" id="drop">
+        <span class="drop-prompt" id="drop-prompt"></span>
+        <span class="note" id="drop-alternative"></span>
+        <span class="btn light" id="drop-choose"></span>
+        <input class="visually-hidden" id="report-file" type="file" accept=".sapiens,.json,.txt,application/json,text/plain">
+      </label>
+    </section>
+
+    <article id="report" hidden>
+      <p class="rehearsal-notice" id="rehearsal-notice" hidden>This is a rehearsal. It was sent to nobody.</p>
+      <h1 data-slot="title" tabindex="-1"></h1>
+      <p class="lede with-logo"><img class="company-logo" id="company-logo" alt="" hidden><span data-slot="summary"></span></p>
+      <p class="statement" id="seal"><strong data-slot="seal"></strong> <span data-slot="seal-meaning"></span></p>
+      <p class="statement" id="schedule-difference" hidden><strong data-slot="schedule-difference"></strong> <span data-slot="schedule-difference-meaning"></span></p>
+      <p class="note" data-slot="written-by"></p>
+
+      <section class="glass" aria-labelledby="observed-heading">
+        <h2 class="visually-hidden" id="observed-heading">What was observed</h2>
+        <div class="glass-content" id="observed"></div>
+      </section>
+
+      <section class="section" id="apps-with-nothing-found">
+        <h2>Apps with nothing found</h2>
+        <ul class="rows" id="apps-with-nothing-found-rows"></ul>
+        <p class="note" id="parts-of-the-operating-system-left-out" hidden></p>
+      </section>
+
+      <section class="section" id="focus">
+        <h2>Which app was in front</h2>
+        <p class="note">From the start of the session to its end. Times when no app was in front are left out. The report names apps and nothing inside them.</p>
+        <ul class="rows lanes" id="focus-lanes"></ul>
+      </section>
+
+      <div class="actions">
+        <button class="btn light-quiet" id="read-another" type="button">Read another report</button>
+        <span class="note" id="file-read"></span>
+      </div>
+
+      <aside class="listing-offer" id="listing" aria-label="Being listed among the companies using Sapiens" hidden>
+        <p id="listing-offer" data-listing-offer></p>
+        <a class="btn light-quiet" href="mailto:" aria-describedby="listing-offer" data-asks-to-be-listed>Ask to be listed</a>
+      </aside>
+    </article>
+
+    <dialog class="glass small" id="asks" aria-label="Two things Sapiens asks of you">
+      <section id="star" aria-labelledby="star-heading">
+        <header class="dialog-head">
+          <h2 id="star-heading" tabindex="-1" autofocus>Is Sapiens useful to you?</h2>
+          <button class="dialog-close" type="button" aria-label="Close" data-closes-the-asks>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+          </button>
+        </header>
+        <div class="glass-content">
+          <p class="sub" id="star-offer">Sapiens is free and open source. A star on GitHub helps other teams find it, and takes a moment.</p>
+          <div class="actions">
+            <a class="btn primary" id="star-on-github" target="_blank" rel="noopener" aria-describedby="star-offer">Star on GitHub</a>
+            <button class="btn quiet" type="button" data-closes-the-asks>Not now</button>
+          </div>
+        </div>
+      </section>
+      <section id="listing-after-a-star" aria-labelledby="listing-heading" hidden>
+        <header class="dialog-head">
+          <h2 id="listing-heading" tabindex="-1">Thank you</h2>
+          <button class="dialog-close" type="button" aria-label="Close" data-closes-the-asks>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg>
+          </button>
+        </header>
+        <div class="glass-content">
+          <p class="sub" id="listing-offer-after-a-star" data-listing-offer></p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:" aria-describedby="listing-offer-after-a-star" data-asks-to-be-listed data-closes-the-asks>Ask to be listed</a>
+            <button class="btn quiet" type="button" data-closes-the-asks>Not now</button>
+          </div>
+        </div>
+      </section>
+    </dialog>
+  </main>
+  <footer class="wrap reading footer">
+    <p>Sapiens is free and open source under the AGPL-3.0 licence.</p>
+    <p><a href="../details/">What Sapiens sees, in full</a></p>
+  </footer>
+</div>
+
+<template id="observed-row">
+  <div class="app-row">
+    <span class="name"><span data-slot="name"></span><span class="use" data-slot="use"></span></span>
+    <span class="pill" data-slot="pill"></span>
+  </div>
+</template>
+
+<template id="finding">
+  <details class="finding">
+    <summary class="app-row">
+      <span class="app-icon-place"></span>
+      <h3 class="name"><span data-slot="name"></span><span class="use" data-slot="use"></span></h3>
+      <span class="pill" data-slot="pill"></span>
+    </summary>
+    <ul class="ledger"></ul>
+    <div class="reading-help">
+      <span class="who">Only you see this</span>
+      <div>
+        <p><span data-slot="comparison"></span> <span data-slot="limits"></span></p>
+        <p class="ask" data-slot="question"></p>
+      </div>
+    </div>
+  </details>
+</template>
+
+<template id="evidence">
+  <li><span class="seen" data-slot="seen"></span><span class="measure" data-slot="measure"></span></li>
+</template>
+
+<template id="services">
+  <span class="measure services" role="img"></span>
+</template>
+
+<template id="service-mark">
+  <img class="service-mark" alt="">
+</template>
+
+<template id="plain-service-mark">
+  <span class="service-mark plain"></span>
+</template>
+
+<template id="app-icon">
+  <img class="app-icon" width="64" height="64" alt="">
+</template>
+
+<template id="plain-app-icon">
+  <span class="app-icon plain" role="img"></span>
+</template>
+
+<template id="app-with-nothing-found">
+  <li><span class="name" data-slot="name"></span><span class="measure" data-slot="use"></span></li>
+</template>
+
+<template id="focus-lane">
+  <li><span class="name" data-slot="app"></span><span class="track" role="img"></span><span class="measure" data-slot="time"></span></li>
+</template>
+</body>
+</html>
